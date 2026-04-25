@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create an Elite Airways account before booking a flight.">
+    <title>Register | Elite Airways Airline Booking</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/register.css">
+</head>
+
+<body class="auth-page">
+    <header>
+        <div class="shell header-grid">
+            <div class="nav-logo">
+                ✈ <span>ELITE AIRWAYS</span>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="flights.html">Flights</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="section">
+            <div class="shell auth-grid">
+                <article class="auth-visual">
+                    <img src="DATASETS/PICTURE/A380.webp" alt="Airbus A380 aircraft in flight">
+                    <div class="auth-overlay">
+                        <span class="eyebrow">Passenger Registration</span>
+                        <h1 class="auth-title">Create your account once and keep every journey under one elegant travel profile.</h1>
+                        <p>Registration now redirects cleanly to login so the account flow is easier to debug page by page.</p>
+                    </div>
+                </article>
+
+                <article class="auth-card">
+                    <span class="pill">Create Account</span>
+                    <h2 class="auth-title">Register for Elite Airways</h2>
+                    <p class="card-copy register-note">Your account will be used for bookings, profile editing, receipts, and trip history.</p>
+
+                    <form id="register-form" class="form-grid">
+                        <div class="field full">
+                            <label for="register-name">Full Name</label>
+                            <input id="register-name" name="fullName" type="text" placeholder="Maria Santos" required>
+                        </div>
+                        <div class="field full">
+                            <label for="register-email">Email</label>
+                            <input id="register-email" name="email" type="email" placeholder="maria@example.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="register-password">Password</label>
+                            <div class="field-inline">
+                                <input id="register-password" name="password" type="password" minlength="6" required>
+                                <button class="toggle-password" type="button" data-toggle-password="register-password">Show</button>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="register-confirm-password">Confirm Password</label>
+                            <div class="field-inline">
+                                <input id="register-confirm-password" name="confirmPassword" type="password" minlength="6" required>
+                                <button class="toggle-password" type="button" data-toggle-password="register-confirm-password">Show</button>
+                            </div>
+                        </div>
+                        <div class="field full">
+                            <label for="register-phone">Phone Number</label>
+                            <input id="register-phone" name="phoneNumber" type="tel" placeholder="+63 912 345 6789">
+                        </div>
+                        <div class="field full">
+                            <label class="checkbox-row">
+                <input name="termsAccepted" type="checkbox" required>
+                <span>I agree to the passenger account terms and understand that bookings will be stored under this account.</span>
+              </label>
+                        </div>
+                        <div class="full form-actions">
+                            <button class="btn" type="submit">Create My Account</button>
+                        </div>
+                    </form>
+
+                    <div class="actions">
+                        <a class="btn-inline" href="login.html">Already registered? Login here</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="assets/js/register.js"></script>
+</body>
+
+</html>

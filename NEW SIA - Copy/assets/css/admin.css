@@ -1,0 +1,390 @@
+/* ===============================
+   ADMIN PAGE STYLING
+================================ */
+
+.admin-container {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    padding: 0 20px;
+}
+
+
+/* Page Title */
+
+.page-title {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.8rem;
+    margin-bottom: 2rem;
+}
+
+
+/* ===============================
+   DASHBOARD STATS
+================================ */
+
+.dashboard-stats {
+    margin-bottom: 3rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.stat-card {
+    background: var(--surface-color);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    top: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--secondary-color);
+}
+
+.stat-label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.stat-description {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+
+/* ===============================
+   ADMIN SECTION
+================================ */
+
+.admin-section {
+    background: var(--surface-color);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+.section-title {
+    text-align: left;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+
+/* ===============================
+   FORM STYLING
+================================ */
+
+.admin-form {
+    width: 100%;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+}
+
+.form-input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    transition: var(--transition);
+    background: var(--background-color);
+    color: var(--text-color);
+}
+
+.form-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(138, 21, 56, 0.1);
+}
+
+
+/* Buttons spacing */
+
+.form-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+}
+
+
+/* ===============================
+   TABLE STYLING
+================================ */
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.data-table thead {
+    background: var(--primary-color);
+    color: white;
+}
+
+.data-table th,
+.data-table td {
+    padding: 14px;
+    text-align: left;
+}
+
+.data-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.data-table tbody tr:hover {
+    background: rgba(200, 164, 93, 0.1);
+}
+
+.empty-state td {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+}
+
+
+/* ===============================
+   STATUS BADGES
+================================ */
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status.scheduled {
+    background: #2196f3;
+    color: white;
+}
+
+.status.boarding {
+    background: #ff9800;
+    color: white;
+}
+
+.status.departed {
+    background: #673ab7;
+    color: white;
+}
+
+.status.in-flight {
+    background: #00bcd4;
+    color: white;
+}
+
+.status.landed {
+    background: #4caf50;
+    color: white;
+}
+
+.status.cancelled {
+    background: #f44336;
+    color: white;
+}
+
+
+/* ===============================
+   ACTION BUTTONS
+================================ */
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+.btn-edit {
+    background: var(--secondary-color);
+    color: black;
+}
+
+.btn-edit:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-delete {
+    background: #f44336;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #c62828;
+}
+
+
+/* ===============================
+   ADMIN BADGE (NAV)
+================================ */
+
+.admin-badge {
+    margin-left: 10px;
+    background: var(--secondary-color);
+    color: black;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+
+/* ===============================
+   ADMIN IMAGE GALLERY
+================================ */
+
+.admin-page .admin-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.admin-page .admin-thumb-card {
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.admin-page .admin-thumb-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.admin-page .admin-thumb-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.admin-page .thumb-copy {
+    padding: 14px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 980px) {
+    .admin-page .admin-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+.nav-logo {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #8A1538;
+    letter-spacing: 1px;
+}
+
+.nav-logo span {
+    color: #111;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+
+/* EDIT BUTTON */
+
+.btn-edit {
+    background: #C8A45D;
+    color: #1a1a1a;
+}
+
+.btn-edit:hover {
+    background: #e0bf78;
+    transform: translateY(-2px);
+}
+
+
+/* DELETE BUTTON */
+
+.btn-delete {
+    background: #8A1538;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #a31a45;
+    transform: translateY(-2px);
+}
+
+
+/* STATUS BADGE */
+
+.status {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.status.scheduled {
+    background: #e6f0ff;
+    color: #1a4cff;
+}
+
+.status.departed {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.landed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status.cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}

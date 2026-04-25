@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to Elite Airways and access your premium booking dashboard.">
+    <title>Login | Elite Airways</title>
+    <link rel="stylesheet" href="assets/css/login.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+</head>
+
+<body class="auth-page">
+    <header>
+        <div class="shell header-grid">
+            <div class="nav-logo">
+                ✈ <span>ELITE AIRWAYS</span>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="flights.html">Flights</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="section">
+            <div class="shell auth-grid">
+                <article class="auth-visual">
+                    <img src="DATASETS/PICTURE/A6-EDY_A380_Emirates_31_jan_2013_jfk_(8442269364)_(cropped).jpg" alt="Elite plane artwork">
+                    <div class="auth-overlay">
+                        <span class="eyebrow">Passenger Login</span>
+                        <h1 class="auth-title">Where your journey begins again in luxury.</h1>
+                        <p>Step back into your personalized travel experience—manage bookings, explore destinations, and enjoy seamless premium service with Elite Airways.</p>
+                    </div>
+                </article>
+
+                <article class="auth-card">
+                    <span class="pill">Sign In</span>
+                    <h2 class="auth-title">Login to Elite Airways</h2>
+                    <p class="card-copy">Use your passenger account or the fixed admin credentials to continue.</p>
+
+                    <form id="login-form" class="form-grid">
+                        <div class="field full">
+                            <label for="login-email">Email</label>
+                            <input id="login-email" name="email" type="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="field full">
+                            <label for="login-password">Password</label>
+                            <div class="field-inline">
+                                <input id="login-password" name="password" type="password" placeholder="Enter your password" required>
+                                <button class="toggle-password" type="button" data-toggle-password="login-password">Show</button>
+                            </div>
+                        </div>
+                        <div class="field full">
+                            <label class="checkbox-row">
+                <input name="rememberMe" type="checkbox">
+                <span>Remember me on this device</span>
+              </label>
+                        </div>
+                        <div class="full form-actions">
+                            <button class="btn" type="submit">Login Account</button>
+                        </div>
+                    </form>
+
+                    <div class="actions">
+                        <button class="btn-inline" id="forgot-password-link" type="button">Forgot password?</button>
+                    </div>
+                    <div class="actions">
+                        <a class="btn-inline" href="register.html">Create a new account</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="assets/js/login.js"></script>
+</body>
+
+</html>

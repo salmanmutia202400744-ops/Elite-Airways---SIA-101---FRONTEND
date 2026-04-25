@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Support - Elite Airways</title>
+    <link rel="stylesheet" href="assets/css/contact.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                ✈ <span>ELITE AIRWAYS</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="flights.html" class="nav-link">Flights</a>
+                </li>
+                <li class="nav-item">
+                    <a href="booking.html" class="nav-link">My Bookings</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Support</a>
+                </li>
+            </ul>
+        </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="contact-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Contact & Support</h1>
+            <p class="page-subtitle">We're here to help. Get in touch with our support team.</p>
+        </div>
+
+        <!-- Contact Information Cards -->
+        <section class="contact-info-cards">
+            <article class="contact-card">
+                <div class="card-icon">📞</div>
+                <h3 class="card-title">Phone Support</h3>
+                <p class="card-description">Call our dedicated support team</p>
+                <p class="card-content">
+                    <a href="tel:+1-800-ELITE-AIR" class="contact-link">+1 (800) ELITE-AIR</a>
+                    <br>
+                    <span class="card-hours">Available 24/7</span>
+                </p>
+            </article>
+
+            <article class="contact-card">
+                <div class="card-icon">📧</div>
+                <h3 class="card-title">Email Support</h3>
+                <p class="card-description">Send us an email anytime</p>
+                <p class="card-content">
+                    <a href="mailto:support@eliteairways.com" class="contact-link">support@eliteairways.com</a>
+                    <br>
+                    <span class="card-hours">Response within 2 hours</span>
+                </p>
+            </article>
+
+            <article class="contact-card">
+                <div class="card-icon">💬</div>
+                <h3 class="card-title">Live Chat</h3>
+                <p class="card-description">Chat with our support agents</p>
+                <p class="card-content">
+                    <button class="contact-link" id="open-chat">Start Chat</button>
+                    <br>
+                    <span class="card-hours">Mon-Fri: 8am - 10pm</span>
+                </p>
+            </article>
+
+            <article class="contact-card">
+                <div class="card-icon">📍</div>
+                <h3 class="card-title">Office Location</h3>
+                <p class="card-description">Visit our main office</p>
+                <p class="card-content">
+                    Elite Airways HQ<br> 1500 Airport Boulevard<br> New York, NY 10001
+                </p>
+            </article>
+        </section>
+
+        <div class="contact-content-wrapper">
+            <!-- Contact Form Section -->
+            <section class="contact-form-section">
+                <h2 class="section-title">Send us a Message</h2>
+                <p class="section-description">Fill out the form below and we'll get back to you shortly.</p>
+
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name" class="form-label">Full Name *</label>
+                        <input type="text" id="contact-name" name="name" class="form-input" placeholder="John Doe" required>
+                        <small class="form-error" id="name-error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-email" class="form-label">Email Address *</label>
+                        <input type="email" id="contact-email" name="email" class="form-input" placeholder="john@example.com" required>
+                        <small class="form-error" id="email-error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="contact-phone" name="phone" class="form-input" placeholder="+1 (555) 000-0000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-subject" class="form-label">Subject *</label>
+                        <select id="contact-subject" name="subject" class="form-input form-select" required>
+                            <option value="">Select a subject...</option>
+                            <option value="booking-issue">Booking Issue</option>
+                            <option value="cancellation">Cancellation Request</option>
+                            <option value="refund">Refund Status</option>
+                            <option value="flight-change">Flight Change Request</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <small class="form-error" id="subject-error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-reference" class="form-label">Booking Reference (if applicable)</label>
+                        <input type="text" id="booking-reference" name="bookingReference" class="form-input" placeholder="e.g., ELA123456">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-message" class="form-label">Message *</label>
+                        <textarea id="contact-message" name="message" class="form-input form-textarea" placeholder="Please describe your issue or question..." rows="6" required></textarea>
+                        <small class="form-error" id="message-error"></small>
+                    </div>
+
+                    <div class="form-agreement">
+                        <input type="checkbox" id="agree-privacy" name="agreePrivacy" required>
+                        <label for="agree-privacy" class="agreement-label">
+                            I agree to the privacy policy and terms of service
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">
+                        Send Message
+                    </button>
+                </form>
+            </section>
+
+            <!-- Office Hours & FAQ -->
+            <aside class="contact-sidebar">
+                <!-- Office Hours -->
+                <section class="office-hours-card">
+                    <h3 class="card-title">Office Hours</h3>
+                    <div class="hours-list">
+                        <div class="hour-item">
+                            <span class="day">Monday - Friday</span>
+                            <span class="time">8:00 AM - 8:00 PM EST</span>
+                        </div>
+                        <div class="hour-item">
+                            <span class="day">Saturday</span>
+                            <span class="time">9:00 AM - 6:00 PM EST</span>
+                        </div>
+                        <div class="hour-item">
+                            <span class="day">Sunday</span>
+                            <span class="time">10:00 AM - 5:00 PM EST</span>
+                        </div>
+                        <div class="hour-item">
+                            <span class="day">Holidays</span>
+                            <span class="time">Limited Service</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="faq-section">
+                    <h3 class="section-title">Frequently Asked Questions</h3>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary class="faq-question">How do I cancel or modify my booking?</summary>
+                            <p class="faq-answer">
+                                You can cancel or modify your booking through your "My Bookings" page. Select your flight, and choose the modify or cancel option. Cancellations receive a full refund within 5-7 business days.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">What is your baggage allowance policy?</summary>
+                            <p class="faq-answer">
+                                Economy passengers receive 1 free carry-on and 1 checked bag (23kg). Business class includes 2 carry-on and 2 checked bags (32kg each). First class includes 3 carry-on and 3 checked bags (35kg each).
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">Can I change my flight date?</summary>
+                            <p class="faq-answer">
+                                Yes, you can reschedule your flight to another available flight with a difference in fare. A small change fee may apply depending on your ticket type. Visit your booking page to make changes.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">How early should I arrive at the airport?</summary>
+                            <p class="faq-answer">
+                                We recommend arriving 3 hours before international flights and 2 hours before domestic flights. Check-in closes 1 hour before departure.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">Do you offer refunds for cancellations?</summary>
+                            <p class="faq-answer">
+                                Full refunds are issued for cancellations initiated at least 24 hours before departure. Refunds are processed within 5-7 business days to your original payment method.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">What payment methods do you accept?</summary>
+                            <p class="faq-answer">
+                                We accept all major credit cards (Visa, Mastercard, American Express), debit cards, digital wallets (PayPal, Apple Pay, Google Pay), and bank transfers.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">Is there travel insurance available?</summary>
+                            <p class="faq-answer">
+                                Yes, we offer optional travel insurance at checkout that covers trip cancellation, baggage delay, and medical emergencies. Learn more during the booking process.
+                            </p>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary class="faq-question">How do I know if my flight was cancelled?</summary>
+                            <p class="faq-answer">
+                                You'll receive an email notification if your flight is cancelled. You can also check the flight status on our website or contact customer support for assistance.
+                            </p>
+                        </details>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/contact.js"></script>
+</body>
+
+</html>

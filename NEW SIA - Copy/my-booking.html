@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Elite Airways</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">✈ Elite Airways</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="flights.html" class="nav-link">Flights</a>
+                </li>
+                <li class="nav-item">
+                    <a href="my-bookings.html" class="nav-link">My Bookings</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Support</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">Profile</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="bookings-container">
+        <div class="page-header">
+            <h1 class="page-title">My Bookings</h1>
+            <p class="page-subtitle">View and manage all your flight reservations</p>
+        </div>
+
+        <!-- Filters -->
+        <section class="bookings-filters">
+            <div class="filter-group">
+                <label for="status-filter" class="filter-label">Filter by Status:</label>
+                <select id="status-filter" class="filter-select">
+                    <option value="">All Bookings</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Bookings List -->
+        <section class="bookings-list" id="bookings-container">
+            <div class="empty-state">
+                <p class="empty-message">Loading your bookings...</p>
+            </div>
+        </section>
+
+        <!-- Individual Booking Card Template (for reference) -->
+        <template id="booking-card-template">
+            <article class="booking-card">
+                <div class="booking-card-header">
+                    <div class="booking-info">
+                        <h3 class="booking-code">Booking Code: <span class="code-value">--</span></h3>
+                        <p class="booking-date">Booked on: <span class="date-value">--</span></p>
+                    </div>
+                    <span class="booking-status"></span>
+                </div>
+
+                <div class="booking-card-body">
+                    <div class="flight-info-section">
+                        <h4 class="section-heading">Flight Details</h4>
+                        <div class="flight-info-grid">
+                            <div class="flight-info-item">
+                                <span class="info-label">Flight Number:</span>
+                                <span class="info-value flight-number">--</span>
+                            </div>
+                            <div class="flight-info-item">
+                                <span class="info-label">Route:</span>
+                                <span class="info-value flight-route">-- to --</span>
+                            </div>
+                            <div class="flight-info-item">
+                                <span class="info-label">Departure:</span>
+                                <span class="info-value departure-time">--</span>
+                            </div>
+                            <div class="flight-info-item">
+                                <span class="info-label">Arrival:</span>
+                                <span class="info-value arrival-time">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="passenger-info-section">
+                        <h4 class="section-heading">Passenger Information</h4>
+                        <div class="passenger-info-grid">
+                            <div class="passenger-info-item">
+                                <span class="info-label">Passenger Name:</span>
+                                <span class="info-value passenger-name">--</span>
+                            </div>
+                            <div class="passenger-info-item">
+                                <span class="info-label">Email:</span>
+                                <span class="info-value passenger-email">--</span>
+                            </div>
+                            <div class="passenger-info-item">
+                                <span class="info-label">Seat Number:</span>
+                                <span class="info-value seat-number">--</span>
+                            </div>
+                            <div class="passenger-info-item">
+                                <span class="info-label">Passenger Class:</span>
+                                <span class="info-value passenger-class">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="booking-price-section">
+                        <h4 class="section-heading">Price Details</h4>
+                        <div class="price-breakdown">
+                            <div class="price-row">
+                                <span class="price-label">Subtotal:</span>
+                                <span class="price-value subtotal">$0.00</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">Taxes & Fees:</span>
+                                <span class="price-value taxes">$0.00</span>
+                            </div>
+                            <div class="price-row price-total">
+                                <span class="price-label">Total Amount:</span>
+                                <span class="price-value total-amount">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-card-footer">
+                    <button class="btn btn-secondary btn-sm btn-print" aria-label="Print booking">
+                        🖨️ Print Ticket
+                    </button>
+                    <button class="btn btn-secondary btn-sm btn-view-details" aria-label="View details">
+                        📋 View Details
+                    </button>
+                    <button class="btn btn-danger btn-sm btn-cancel-booking" aria-label="Cancel booking">
+                        ✕ Cancel Booking
+                    </button>
+                </div>
+            </article>
+        </template>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Confirmation Modal for Cancellation -->
+    <div id="cancel-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-cancel-modal">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Cancel Booking</h2>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message">
+                    Are you sure you want to cancel this booking? This action cannot be undone.
+                </p>
+                <div class="cancel-details">
+                    <p class="cancel-info">
+                        <strong>Booking Code:</strong> <span id="cancel-booking-code">--</span>
+                    </p>
+                    <p class="cancel-info">
+                        <strong>Refund Policy:</strong> You will receive a full refund to your original payment method within 5-7 business days.
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-cancel-btn" class="btn btn-danger">
+                    Yes, Cancel Booking
+                </button>
+                <button id="close-cancel-btn" class="btn btn-secondary">
+                    Keep Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4 class="footer-title">About Elite Airways</h4>
+                <p>Providing premium airline services with world-class comfort and reliability since 1995.</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="flights.html">Flights</a></li>
+                    <li><a href="my-bookings.html">My Bookings</a></li>
+                    <li><a href="contact.html">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Contact</h4>
+                <p>Email: <a href="mailto:support@eliteairways.com">support@eliteairways.com</a></p>
+                <p>Phone: <a href="tel:+1234567890">+1 (234) 567-890</a></p>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Elite Airways. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/my-bookings.js"></script>
+</body>
+
+</html>

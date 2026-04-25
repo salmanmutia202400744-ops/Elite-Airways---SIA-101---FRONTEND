@@ -1,0 +1,187 @@
+.flights-search {
+    margin-top: -30px;
+    position: relative;
+    z-index: 2;
+}
+
+.search-banner {
+    background: linear-gradient(135deg, #f9fcff, #edf5fb);
+}
+
+.results-copy {
+    margin-bottom: 18px;
+}
+
+
+/* =====================================
+   SKYBOOK - FLIGHTS SEARCH PAGE STYLE
+   Luxury Airline UI Theme
+===================================== */
+
+
+/* HERO CLEANUP */
+
+.hero {
+    position: relative;
+    height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 10px;
+}
+
+
+/* SEARCH CONTAINER (LUXURY CARD) */
+
+.search-container {
+    max-width: 1200px;
+    margin: -60px auto 50px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 10;
+}
+
+
+/* SEARCH FORM GRID */
+
+.search-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+
+/* FORM FIELDS */
+
+.form-group label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--background-color);
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(200, 164, 93, 0.25);
+    outline: none;
+}
+
+
+/* SEARCH BUTTON */
+
+.search-btn {
+    grid-column: span 3;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    padding: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.search-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* RESULTS SECTION */
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-light);
+}
+
+
+/* FLIGHT CARDS */
+
+.destinations-grid {
+    margin-top: 30px;
+}
+
+.destinations-grid>div {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 12px;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.destinations-grid>div:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--secondary-color);
+}
+
+
+/* FOOTER FIX */
+
+.footer {
+    margin-top: 60px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+    .search-btn {
+        grid-column: span 1;
+    }
+}
+
+.hero {
+    margin-top: 70px;
+    height: 40vh;
+}
+
+.container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.nav-logo {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #8A1538;
+    letter-spacing: 1px;
+}
+
+.nav-logo span {
+    color: #111;
+}

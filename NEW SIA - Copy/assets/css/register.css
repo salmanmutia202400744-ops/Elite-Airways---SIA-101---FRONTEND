@@ -1,0 +1,410 @@
+/* ==========================================
+   ELITE AIRWAYS REGISTER PAGE CSS
+   Theme:
+   Deep Red #8A1538
+   Gold #C8A45D
+   White / Black / Silver
+========================================== */
+
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #8A1538;
+    --gold: #C8A45D;
+    --dark: #111111;
+    --light: #ffffff;
+    --gray: #666666;
+    --border: #e5e5e5;
+    --shadow: 0 15px 40px rgba(0, 0, 0, .10);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, .16);
+}
+
+body {
+    font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #faf6f8, #ffffff, #f7f3ea);
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+
+/* CONTAINER */
+
+.shell {
+    max-width: 1350px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(255, 255, 255, .95);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(138, 21, 56, .08);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .05);
+}
+
+header::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #8A1538, #C8A45D, #8A1538);
+}
+
+.header-grid {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-logo {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #8A1538;
+    letter-spacing: 1px;
+}
+
+.nav-logo span {
+    color: #111;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: #222;
+    font-weight: 700;
+    position: relative;
+    transition: .3s;
+}
+
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: .3s;
+}
+
+.nav-list a:hover {
+    color: var(--primary);
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+
+/* ==========================================
+   MAIN
+========================================== */
+
+.page-main {
+    padding: 40px 20px 60px;
+}
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 30px;
+    align-items: center;
+}
+
+
+/* ==========================================
+   LEFT VISUAL
+========================================== */
+
+.auth-visual {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    min-height: 760px;
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.auth-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .08), rgba(0, 0, 0, .76));
+    color: #fff;
+}
+
+.eyebrow {
+    display: inline-block;
+    width: max-content;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: rgba(200, 164, 93, .18);
+    border: 1px solid rgba(255, 255, 255, .18);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    margin-bottom: 18px;
+}
+
+.auth-title {
+    font-size: 2.15rem;
+    line-height: 1.22;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.auth-overlay p {
+    max-width: 520px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, .88);
+}
+
+
+/* ==========================================
+   RIGHT CARD
+========================================== */
+
+.auth-card {
+    background: rgba(255, 255, 255, .96);
+    border-radius: 28px;
+    padding: 45px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, .70);
+}
+
+.pill {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(138, 21, 56, .08);
+    color: var(--primary);
+    font-size: .8rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.auth-card .auth-title {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+.card-copy {
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+
+/* ==========================================
+   FORM
+========================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: .94rem;
+    font-weight: 700;
+}
+
+.field input {
+    width: 100%;
+    height: 54px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0 16px;
+    font-size: .95rem;
+    transition: .3s;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(138, 21, 56, .08);
+}
+
+.field-inline {
+    position: relative;
+}
+
+.field-inline input {
+    padding-right: 90px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: var(--gold);
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--gray);
+    line-height: 1.5;
+    font-size: .92rem;
+}
+
+.checkbox-row input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+}
+
+
+/* BUTTON */
+
+.btn {
+    width: 100%;
+    height: 56px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #8A1538, #5e0f26);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px rgba(138, 21, 56, .22);
+}
+
+
+/* LINK */
+
+.actions {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.btn-inline {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.btn-inline:hover {
+    color: var(--gold);
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1100px) {
+    .auth-grid {
+        grid-template-columns: 1fr;
+    }
+    .auth-visual {
+        min-height: 430px;
+    }
+}
+
+@media(max-width:768px) {
+    .header-grid {
+        flex-direction: column;
+        justify-content: center;
+        gap: 14px;
+        padding: 16px 0;
+    }
+    .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+    .auth-card,
+    .auth-overlay {
+        padding: 30px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .auth-title {
+        font-size: 1.8rem;
+    }
+    .auth-card .auth-title {
+        font-size: 1.7rem;
+    }
+}
+
+@media(max-width:480px) {
+    .auth-card {
+        padding: 20px;
+        border-radius: 18px;
+    }
+    .auth-overlay {
+        padding: 20px;
+    }
+    .auth-title {
+        font-size: 1.45rem;
+    }
+    .logo {
+        font-size: 1.05rem;
+    }
+    .field input,
+    .btn {
+        height: 50px;
+    }
+}

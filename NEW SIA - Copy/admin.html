@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Elite Airways</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="nav-logo">
+                    ✈ <span>ELITE AIRWAYS</span>
+                    <span class="admin-badge">ADMIN</span>
+                </div>
+
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" id="logout-link" class="nav-link">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <main class="admin-container">
+        <!-- Dashboard Stats -->
+        <section class="dashboard-stats">
+            <h1 class="page-title">Admin Dashboard</h1>
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <h3 class="stat-label">Total Flights</h3>
+                    <p id="total-flights" class="stat-number">0</p>
+                    <p class="stat-description">Active flights in system</p>
+                </article>
+                <article class="stat-card">
+                    <h3 class="stat-label">Total Bookings</h3>
+                    <p id="total-bookings" class="stat-number">0</p>
+                    <p class="stat-description">Confirmed reservations</p>
+                </article>
+                <article class="stat-card">
+                    <h3 class="stat-label">Registered Users</h3>
+                    <p id="total-users" class="stat-number">0</p>
+                    <p class="stat-description">Active user accounts</p>
+                </article>
+                <article class="stat-card">
+                    <h3 class="stat-label">Total Revenue</h3>
+                    <p id="total-revenue" class="stat-number">$0</p>
+                    <p class="stat-description">From all bookings</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Add Flight Form -->
+        <section class="admin-section">
+            <h2 class="section-title">Add New Flight</h2>
+            <form id="add-flight-form" class="admin-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="flight-number" class="form-label">Flight Number *</label>
+                        <input type="text" id="flight-number" name="flightNumber" class="form-input" placeholder="ELA123" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="airline" class="form-label">Airline *</label>
+                        <input type="text" id="airline" name="airline" class="form-input" placeholder="Elite Airways" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="origin" class="form-label">Origin *</label>
+                        <input type="text" id="origin" name="origin" class="form-input" placeholder="New York (JFK)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destination" class="form-label">Destination *</label>
+                        <input type="text" id="destination" name="destination" class="form-input" placeholder="London (LHR)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="departure-time" class="form-label">Departure Time *</label>
+                        <input type="datetime-local" id="departure-time" name="departureTime" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="arrival-time" class="form-label">Arrival Time *</label>
+                        <input type="datetime-local" id="arrival-time" name="arrivalTime" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="available-seats" class="form-label">Available Seats *</label>
+                        <input type="number" id="available-seats" name="availableSeats" class="form-input" min="1" placeholder="250" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seat-price" class="form-label">Price per Seat *</label>
+                        <input type="number" id="price" name="price" class="form-input" min="1" step="0.01" placeholder="599.99" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aircraft-type" class="form-label">Aircraft Type</label>
+                        <input type="text" id="aircraft-type" name="aircraftType" class="form-input" placeholder="Boeing 777">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status" class="form-label">Flight Status</label>
+                        <select id="status" name="status" class="form-input form-select">
+                            <option value="scheduled">Scheduled</option>
+                            <option value="boarding">Boarding</option>
+                            <option value="departed">Departed</option>
+                            <option value="in-flight">In Flight</option>
+                            <option value="landed">Landed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="flight-image" class="form-label">Flight Image URL *</label>
+                        <input type="url" id="flight-image" name="image" class="form-input" placeholder="https://example.com/airplane.jpg" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add Flight</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Flights List -->
+        <section class="admin-section">
+            <h2 class="section-title">Manage Flights</h2>
+            <div class="table-responsive">
+                <table class="data-table" id="flights-table">
+                    <thead>
+                        <tr>
+                            <th>Flight Number</th>
+                            <th>Route</th>
+                            <th>Departure</th>
+                            <th>Seats Available</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="flights-list">
+                        <tr class="empty-state">
+                            <td colspan="7">No flights available. Add a new flight to get started.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Bookings Summary -->
+        <section class="admin-section">
+            <h2 class="section-title">Recent Bookings</h2>
+            <div class="table-responsive">
+                <table class="data-table" id="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Booking Code</th>
+                            <th>Passenger</th>
+                            <th>Flight</th>
+                            <th>Booking Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings-list">
+                        <tr class="empty-state">
+                            <td colspan="5">No bookings yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="assets/js/admin.js"></script>
+</body>
+
+</html>
